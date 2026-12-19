@@ -351,10 +351,100 @@ typedef struct
 #define ADC_COMMON_CCR_ADCPRE_MSK		(0x3U << ADC_COMMON_CCR_ADCPRE_POS)	 /* ADC_COMMON CCR register ADCPRE Bit Mask 	*/
 #define ADC_COMMON_CCR_ADCPRE			(ADC_COMMON_CCR_ADCPRE_MSK)			 /* ADC_COMMON CCR register ADCPRE Bit Macro    */
 
+/*
+ * I2C _Pos, _Msk and Macros
+ */
+//CR1 Registers:
+//(PE: Peripheral enable)
+//(START: Start generation)
+//(STOP: Stop generation)
+//(ACK: Acknowledge enable)
+//(SWRST: Software reset)
+#define I2C_CR1_PE_POS					(0U)								/* I2C CR1 register PE Bit Position    		*/
+#define I2C_CR1_PE_MSK					(0x1U << I2C_CR1_PE_POS)			/* I2C CR1 register PE Bit Mask 	   		*/
+#define I2C_CR1_PE						(I2C_CR1_PE_MSK)					/* I2C CR1 register PE Bit Macro 	   		*/
+
+#define I2C_CR1_START_POS				(8U)								/* I2C CR1 register START Bit Position 		*/
+#define I2C_CR1_START_MSK				(0x1U << I2C_CR1_START_POS)			/* I2C CR1 register START Bit Mask	   		*/
+#define I2C_CR1_START					(I2C_CR1_START_MSK)					/* I2C CR1 register START Bit Macro    		*/
+
+#define I2C_CR1_STOP_POS				(9U)								/* I2C CR1 register STOP Bit Position  		*/
+#define I2C_CR1_STOP_MSK				(0x1U << I2C_CR1_STOP_POS)			/* I2C CR1 register STOP Bit Mask	   		*/
+#define I2C_CR1_STOP					(I2C_CR1_STOP)						/* I2C CR1 register STOP Bit Macro     		*/
+
+#define I2C_CR1_ACK_POS					(10U)								/* I2C CR1 register ACK Bit Position   		*/
+#define I2C_CR1_ACK_MSK					(0x1U << I2C_CR1_ACK_POS)			/* I2C CR1 register ACK Bit Mask	   		*/
+#define I2C_CR1_ACK						(I2C_CR1_ACK_MSK)					/* I2C CR1 register ACK Bit Macro	   		*/
+
+#define I2C_CR1_SWRST_POS				(15U)								/* I2C CR1 register SWRST Bit Position 		*/
+#define I2C_CR1_SWRST_MSK				(0x1U << I2C_CR1_SWRST_POS)			/* I2C CR1 register SWRST Bit Mask 	   		*/
+#define I2C_CR1_SWRST					(I2C_CR1_SWRST_MSK)					/* I2C CR1 register SWRST Bit Macro    		*/
+
+//CR2 Register
+//( FREQ[5:0]: Peripheral clock frequency)
+#define I2C_CR2_FREQ_POS				(0U)
+#define I2C_CR2_FREQ_MSK				(0x3FU << I2C_CR2_FREQ_POS)
+#define I2C_CR2_FREQ					(I2C_CR2_FREQ_MSK)
+
+
+//SR1 Register:
+//(SB: Start bit (Controller mode))
+//(ADDR: Address sent (controller mode)/matched (target mode))
+//(BTF: Byte transfer finished)
+//(RxNE: Data register not empty (receivers))
+//(TxE: Data register empty (transmitters))
+//(AF: Acknowledge failure)
+#define I2C_SR1_SB_POS					(0U)								/* I2C SR1 register SB Bit Position    		*/
+#define I2C_SR1_SB_MSK					(0x1U << I2C_SR1_SB_POS)			/* I2C SR1 register SB Bit Mask	       		*/
+#define I2C_SR1_SB						(I2C_SR1_SB_MSK)					/* I2C SR1 register SB Bit Macro       		*/
+
+#define I2C_SR1_ADDR_POS				(1U)								/* I2C SR1 register ADDR Bit Position  		*/
+#define I2C_SR1_ADDR_MSK				(0x1U << I2C_SR1_ADDR_POS)			/* I2C SR1 register ADDR Bit Mask 	   		*/
+#define I2C_SR1_ADDR					(I2C_SR1_ADDR_MSK)					/* I2C SR1 register ADDR Bit Macro	   		*/
+
+#define I2C_SR1_BTF_POS					(2U)								/* I2C SR1 register BTF Bit Position   		*/
+#define I2C_SR1_BTF_MSK					(0x1U << I2C_SR1_BTF_POS)			/* I2C SR1 register BTF Bit Mask	   		*/
+#define I2C_SR1_BTF						(I2C_SR1_BTF_MSK)					/* I2C SR1 register BTF Bit Macro      		*/
+
+#define I2C_SR1_RxNE_POS				(6U)								/* I2C SR1 register RxNE Bit Position  		*/
+#define I2C_SR1_RxNE_MSK				(0x1U << I2C_SR1_RxNE_POS)			/* I2C SR1 register RxNE Bit Mask	   		*/
+#define I2C_SR1_RxNE					(I2C_SR1_RxNE_MSK)					/* I2C SR1 register RxNE Bit Macro	   		*/
+
+#define I2C_SR1_TxE_POS					(7U)								/* I2C SR1 register TxE Bit Position   		*/
+#define I2C_SR1_TxE_MSK					(0x1U << I2C_SR1_TxE_POS)			/* I2C SR1 register TxE Bit Mask  	  		*/
+#define I2C_SR1_TxE						(I2C_SR1_TxE_MSK)					/* I2C SR1 register TxE Bit Macro      		*/
+
+#define I2C_SR1_AF_POS					(1OU)								/* I2C SR1 register AF Bit Position    		*/
+#define I2C_SR1_AF_MSK					(0x1U << I2C_SR1_AF_POS)			/* I2C SR1 register AF Bit Mask       		*/
+#define I2C_SR1_AF						(I2C_SR1_AF_MSK)					/* I2C SR1 register AF Bit Macro       		*/
+
+//SR2 Register
+//(BUSY: Bus busy)
+#define I2C_SR2_BUSY_POS				(1U)								/* I2C SR2 register BUSY Bit Position  		*/
+#define I2C_SR2_BUSY_MSK				(0x1U << I2C_SR2_BUSY_POS)			/* I2C SR2 register BUSY Bit Mask     		*/
+#define I2C_SR2_BUSY					(I2C_SR2_BUSY_MSK)					/* I2C SR2 register BUSY Bit Macro     		*/
+
+//CCR Registers
+//(CCR[11:0]: Clock control register in Fm/Sm mode (Controller mode))
+//(F/S: I2C controller mode selection)
+#define I2C_CCR_CCR11_POS				(0U)								/* I2C CCR register CCR[11:0] Bit Position  */
+#define I2C_CCR_CCR11_MSK				(0xFFFU << I2C_CCR_CCR11_POS)		/* I2C CCR register CCR[11:0] Bit Mask	    */
+#define I2C_CCR_CCR11					(I2C_CCR_CCR11_MSK)					/* I2C CCR register CCR[11:0] Bit Macro	    */
+
+#define I2C_CCR_FS_POS					(15U)								/* I2C CCR register FS Bit Position  		*/
+#define I2C_CCR_FS_MSK					(0x1U << I2C_CCR_FS_POS)			/* I2C CCR register FS Bit Mask		  		*/
+#define I2C_CCR_FS						(I2C_CCR_FS_MSK)					/* I2C CCR register FS Bit Macro	  		*/
+
+//TRISE Register
+//( TRISE[5:0]: Maximum rise time in Fm/Sm mode (Controller mode))
+#define I2C_TRISE_POS				(0U)									/* I2C TRISE register TRISE[5:0] Bit Position */
+#define I2C_TRISE_MSK				(0x3FU << I2C_TRISE_POS)				/* I2C TRISE register TRISE[5:0] Bit Mask	  */
+#define I2C_TRISE					(I2C_TRISE_MSK)							/* I2C TRISE register TRISE[5:0] Bit Macro	  */
 
 #include "RCC.h"
 #include "GPIO.h"
 #include "TIM.h"
 #include "ADC.h"
+#include "I2C.h"
 
 #endif /* INC_STM32F407XX_H_*/
