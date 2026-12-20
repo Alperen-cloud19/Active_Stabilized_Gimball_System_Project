@@ -370,7 +370,7 @@ typedef struct
 
 #define I2C_CR1_STOP_POS				(9U)								/* I2C CR1 register STOP Bit Position  		*/
 #define I2C_CR1_STOP_MSK				(0x1U << I2C_CR1_STOP_POS)			/* I2C CR1 register STOP Bit Mask	   		*/
-#define I2C_CR1_STOP					(I2C_CR1_STOP)						/* I2C CR1 register STOP Bit Macro     		*/
+#define I2C_CR1_STOP					(I2C_CR1_STOP_MSK)						/* I2C CR1 register STOP Bit Macro     		*/
 
 #define I2C_CR1_ACK_POS					(10U)								/* I2C CR1 register ACK Bit Position   		*/
 #define I2C_CR1_ACK_MSK					(0x1U << I2C_CR1_ACK_POS)			/* I2C CR1 register ACK Bit Mask	   		*/

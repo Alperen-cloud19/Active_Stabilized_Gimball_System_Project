@@ -2,7 +2,7 @@
 #define INC_I2C_H_
 
 #include "stm32f407xx.h"
-#define I2C_SPEED_SM				(1000000U)
+#define I2C_SPEED_SM				(100000U)
 
 #define I2C_ACK_ENABLE				(1U)
 #define I2C_ACK_DISABLE				(0U)
