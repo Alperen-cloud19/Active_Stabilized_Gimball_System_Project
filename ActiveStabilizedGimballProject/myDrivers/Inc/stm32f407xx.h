@@ -446,5 +446,6 @@ typedef struct
 #include "TIM.h"
 #include "ADC.h"
 #include "I2C.h"
+#include "MPU6500.h"
 
 #endif /* INC_STM32F407XX_H_*/
