@@ -7,7 +7,13 @@
 __IO uint8_t whoAmI = 0;
 static void GPIOB_Config();
 static void I2C1_Config();
+static void TIM6_Delay();
+
+TIM_HandleTypeDef_t TIM6_Handle = { 0 };
 I2C_HandleTypeDef_t I2C1_Handle = { 0 };
+MPU6500_Data_t imuData = { 0 };
+
+__IO uint8_t mpuStatus = 0;
 
 int main(void)
 {
@@ -18,14 +24,26 @@ int main(void)
 
 	RCC_I2C_CLOCK_ENABLE();
 	RCC_GPIOB_CLOCK_ENABLE();
+	RCC_TIM6_CLOCK_ENABLE();
+
 	GPIOB_Config();
 	I2C1_Config();
 
-	I2C_MemRead(I2C1, 0x68, 0x75, &whoAmI, 1);
+	mpuStatus = MPU6500_Init(I2C1);
+
+	MPU6500_CalibrateGyro(I2C1, &imuData, 500);
+	TIM6_Delay();	//to delay 5ms
+	//I2C_MemRead(I2C1, 0x68, 0x75, &whoAmI, 1);
+
 
 	while(1)
 	{
+		if(TIM_GetFlagStatus(TIM6, TIM_SR_UIF) == FLAG_SET)
+		{
+			TIM_ClearFlag(TIM6, TIM_SR_UIF);
 
+			MPU6500_ReadAll(I2C1, &imuData);
+		}
 	}
 }
 
@@ -50,4 +68,18 @@ static void I2C1_Config()
 	I2C1_Handle.Init.ACK_State = I2C_ACK_ENABLE;
 
 	I2C_Init(&I2C1_Handle);
+}
+
+static void TIM6_Delay()
+{
+	TIM6_Handle.Instance = TIM6;
+
+	//2ms delay
+	TIM6_Handle.Init.Prescaler = 15999;
+	TIM6_Handle.Init.Period = 4;
+	TIM6_Handle.Init.AutoReloadPreload = TIM_ARPE_ENABLE;
+
+	TIM_BaseInit(&TIM6_Handle);
+
+	TIM_PeriphCmd(TIM6, ENABLE);
 }
